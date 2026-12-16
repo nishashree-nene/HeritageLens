@@ -24,57 +24,61 @@ const MONUMENT_PHOTOS: Record<string, {
   era: string;
 }> = {
   'site-001': {
-    era: '1010 CE',
+    era: 'Ancient (72 CE tradition) · Church: 1547 CE',
     presentPhotos: [
-      { url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/5/50/Brihadeeswarar_temple_in_Thanjavur.jpg/1280px-Brihadeeswarar_temple_in_Thanjavur.jpg', caption: 'The main vimana — 66 metres of Chola granite', year: '2023' },
-      { url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/1/12/Thanjavur_Brihadeeswarar_Temple_1.jpg/1280px-Thanjavur_Brihadeeswarar_Temple_1.jpg', caption: 'Western entrance and surrounding compound walls', year: '2022' },
-      { url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/4/4f/Brihadeeswara_Temple%2C_Thanjavur.jpg/1280px-Brihadeeswara_Temple%2C_Thanjavur.jpg', caption: 'Full temple complex from aerial perspective', year: '2021' },
+      { url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/4/48/Aerial_SE_St_Thomas_Mount_Chennai_Jul25_R16_07931.jpg/1280px-Aerial_SE_St_Thomas_Mount_Chennai_Jul25_R16_07931.jpg', caption: 'Aerial view of St. Thomas Mount and the National Shrine Basilica, Chennai', year: '2025' },
+      { url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/b/b9/Interior_Nave_Thomas_Church_Mount_Chennai_Aug22_A7C_02257.jpg/1280px-Interior_Nave_Thomas_Church_Mount_Chennai_Aug22_A7C_02257.jpg', caption: 'Interior nave of the St. Thomas Mount Church', year: '2022' },
+      { url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/3/37/North_Facade_Adoration_Chapel_Thomas_Mount_Aug22_A7C_02286.jpg/1280px-North_Facade_Adoration_Chapel_Thomas_Mount_Aug22_A7C_02286.jpg', caption: 'Adoration Chapel at St. Thomas Mount — north facade', year: '2022' },
     ],
     pastPhotos: [
-      { url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/4/4f/Brihadeeswara_Temple%2C_Thanjavur.jpg/1280px-Brihadeeswara_Temple%2C_Thanjavur.jpg', caption: 'Archival photograph of the vimana — original granite untouched', year: '1904' },
-      { url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/a/a7/Shiva_as_the_Lord_of_Dance_LACMA_edit.jpg/800px-Shiva_as_the_Lord_of_Dance_LACMA_edit.jpg', caption: 'Chola-era Nataraja bronze — 10th century CE', year: 'c.1000 CE' },
+      { url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/7/79/Chennai_from_St._Thomas_Mount.jpg/1280px-Chennai_from_St._Thomas_Mount.jpg', caption: 'Panoramic view of Chennai from the summit of St. Thomas Mount', year: '2007' },
+      { url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/b/b9/Interior_Nave_Thomas_Church_Mount_Chennai_Aug22_A7C_02257.jpg/800px-Interior_Nave_Thomas_Church_Mount_Chennai_Aug22_A7C_02257.jpg', caption: 'The church built in 1547 CE — interior view preserved over centuries', year: '2022' },
     ],
   },
   'site-002': {
-    era: '700 CE',
+    era: '700–728 CE (Shore Temple)',
     presentPhotos: [
-      { url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Shore_Temple_2.jpg/1280px-Shore_Temple_2.jpg', caption: 'Shore Temple standing on the Bay of Bengal', year: '2023' },
-      { url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/4/4c/Shore_temple_1.jpg/1280px-Shore_temple_1.jpg', caption: 'The twin shrines of the Shore Temple complex', year: '2022' },
+      { url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Shore_Temple_2.jpg/1280px-Shore_Temple_2.jpg', caption: 'Shore Temple standing on the Bay of Bengal, Mahabalipuram', year: '2023' },
+      { url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/4/4c/Shore_temple_1.jpg/1280px-Shore_temple_1.jpg', caption: 'The twin shikhara towers of the Shore Temple complex', year: '2022' },
+      { url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/a/aa/Pancha_Rathas_Mahabalipuram_2007.jpg/1280px-Pancha_Rathas_Mahabalipuram_2007.jpg', caption: 'Pancha Rathas — five monolithic Pallava rock-cut temples', year: '2007' },
     ],
     pastPhotos: [
-      { url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/a/aa/Pancha_Rathas_Mahabalipuram_2007.jpg/1280px-Pancha_Rathas_Mahabalipuram_2007.jpg', caption: 'Pancha Rathas — 7th century Pallava rock-cut prototypes', year: '650 CE' },
-      { url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/3/3a/Arjuna%27s_Penance.jpg/1280px-Arjuna%27s_Penance.jpg', caption: "Arjuna's Penance — largest open-air rock relief in the world", year: '700 CE' },
+      { url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/3/3a/Arjuna%27s_Penance.jpg/1280px-Arjuna%27s_Penance.jpg', caption: "Arjuna's Penance — one of the world's largest open-air bas-reliefs, 7th century CE", year: 'c. 650–700 CE' },
+      { url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/a/aa/Pancha_Rathas_Mahabalipuram_2007.jpg/800px-Pancha_Rathas_Mahabalipuram_2007.jpg', caption: 'Pancha Rathas — unfinished prototypes of early Dravidian architecture', year: '7th Century CE' },
     ],
   },
   'site-003': {
-    era: '9th Century CE',
+    era: '9th Century CE (Chola) · 15th Century CE (Vijayanagara)',
     presentPhotos: [
-      { url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/c/c0/Rajagiri_citadel_of_Gingee_Fort.jpg/1280px-Rajagiri_citadel_of_Gingee_Fort.jpg', caption: 'Rajagiri citadel — the highest of the three hills', year: '2023' },
-      { url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/5/59/Gingee_Fort_Krishnagiri.jpg/1280px-Gingee_Fort_Krishnagiri.jpg', caption: 'Krishnagiri hill fort and surrounding plains', year: '2022' },
+      { url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/c/c0/Rajagiri_citadel_of_Gingee_Fort.jpg/1280px-Rajagiri_citadel_of_Gingee_Fort.jpg', caption: 'Rajagiri citadel — the highest of the three fortified hills at Gingee', year: '2023' },
+      { url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/5/59/Gingee_Fort_Krishnagiri.jpg/1280px-Gingee_Fort_Krishnagiri.jpg', caption: 'Krishnagiri hill with fort walls and surrounding Villupuram plains', year: '2022' },
     ],
     pastPhotos: [
-      { url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/c/c0/Rajagiri_citadel_of_Gingee_Fort.jpg/800px-Rajagiri_citadel_of_Gingee_Fort.jpg', caption: 'Archival view of the Rajagiri entrance gates', year: '1908' },
+      { url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/c/c0/Rajagiri_citadel_of_Gingee_Fort.jpg/800px-Rajagiri_citadel_of_Gingee_Fort.jpg', caption: 'Rajagiri citadel — sheer cliffs that withstood an 8-year Mughal siege', year: '1689–1698 CE period' },
+      { url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/5/59/Gingee_Fort_Krishnagiri.jpg/800px-Gingee_Fort_Krishnagiri.jpg', caption: 'The fortified plains as seen from Krishnagiri — "Troy of the East"', year: '17th Century CE' },
     ],
   },
   'site-004': {
-    era: '6th Century BCE',
+    era: 'Modern Era — Inaugurated 2017',
     presentPhotos: [
-      { url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/0/04/Madurai_Meenakshi_Amman_Temple.jpg/1280px-Madurai_Meenakshi_Amman_Temple.jpg', caption: 'South gopuram of Meenakshi Amman Temple', year: '2023' },
-      { url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/c/c9/Meenakshi_amman_temple_madurai.jpg/1280px-Meenakshi_amman_temple_madurai.jpg', caption: 'Night view of the illuminated temple complex', year: '2022' },
-      { url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/e/e9/Gopuram_detail%2C_Meenakshi_Amman_Temple.jpg/1280px-Gopuram_detail%2C_Meenakshi_Amman_Temple.jpg', caption: 'Close-up of the 33,000 stucco sculptures on a gopuram', year: '2023' },
+      { url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/a/a8/APJ_Abdul_Kalam_Memorial_in_Rameshwaram.jpg/1280px-APJ_Abdul_Kalam_Memorial_in_Rameshwaram.jpg', caption: 'Dr. APJ Abdul Kalam National Memorial, Rameswaram', year: '2023' },
+      { url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/f/f7/Kalam_Memorial_7.jpg/1280px-Kalam_Memorial_7.jpg', caption: 'The memorial complex — blending Mughal and classical Indian architectural styles', year: '2022' },
+      { url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/3/34/House_of_Abdul_Kalam.jpg/1280px-House_of_Abdul_Kalam.jpg', caption: "Dr. Kalam's ancestral home in Rameswaram — preserved near the memorial", year: '2022' },
     ],
     pastPhotos: [
-      { url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/0/04/Madurai_Meenakshi_Amman_Temple.jpg/800px-Madurai_Meenakshi_Amman_Temple.jpg', caption: 'Historical photograph — pre-restoration gopuram', year: '1905' },
+      { url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/3/34/House_of_Abdul_Kalam.jpg/800px-House_of_Abdul_Kalam.jpg', caption: "The house where Avul Pakir Jainulabdeen Abdul Kalam grew up — Rameswaram, 1931", year: '1931 CE (birth year)' },
+      { url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/a/a8/APJ_Abdul_Kalam_Memorial_in_Rameshwaram.jpg/800px-APJ_Abdul_Kalam_Memorial_in_Rameshwaram.jpg', caption: 'The memorial site — built over Kalam\'s tomb, inaugurated 27 July 2017', year: '2017 CE' },
     ],
   },
   'site-005': {
-    era: '16th Century CE',
+    era: '1795 CE',
     presentPhotos: [
-      { url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/e/e0/Thanjavur_Palace_art_gallery.jpg/1280px-Thanjavur_Palace_art_gallery.jpg', caption: 'Thanjavur Palace — Royal Museum art gallery hall', year: '2023' },
-      { url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/6/6e/Thanjavur_Maratha_Palace.jpg/1280px-Thanjavur_Maratha_Palace.jpg', caption: 'The palace complex from the entrance side', year: '2022' },
+      { url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/4/49/Wallajah_Mosque%2C_built_by_the_Nawab_of_the_Carnatic_in_1795%2C_Chennai_%285%29.jpg/1280px-Wallajah_Mosque%2C_built_by_the_Nawab_of_the_Carnatic_in_1795%2C_Chennai_%285%29.jpg', caption: 'Walajah Big Mosque — entrance with twin minarets and gold-plated domes, Chennai', year: '2019' },
+      { url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/e/e9/WALAJA_BIG_MOSQUE_%28TRIPLICANE%29_-_panoramio.jpg/1280px-WALAJA_BIG_MOSQUE_%28TRIPLICANE%29_-_panoramio.jpg', caption: 'The Walajah Big Mosque (Triplicane) — largest mosque in Chennai', year: '2017' },
     ],
     pastPhotos: [
-      { url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/e/e0/Thanjavur_Palace_art_gallery.jpg/800px-Thanjavur_Palace_art_gallery.jpg', caption: 'Archival interior photograph of the Durbar Hall', year: '1900' },
+      { url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/4/49/Wallajah_Mosque%2C_built_by_the_Nawab_of_the_Carnatic_in_1795%2C_Chennai_%285%29.jpg/800px-Wallajah_Mosque%2C_built_by_the_Nawab_of_the_Carnatic_in_1795%2C_Chennai_%285%29.jpg', caption: 'The mosque as built in 1795 — entirely of granite, no iron or wood in the structure', year: '1795 CE' },
+      { url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/e/e9/WALAJA_BIG_MOSQUE_%28TRIPLICANE%29_-_panoramio.jpg/800px-WALAJA_BIG_MOSQUE_%28TRIPLICANE%29_-_panoramio.jpg', caption: 'A symbol of religious coexistence — the Hindu Munshi\'s inscription marks the entrance', year: 'c. 1800 CE' },
     ],
   },
 };

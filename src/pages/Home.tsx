@@ -18,7 +18,7 @@ function Hero() {
   return (
     <section ref={ref} className="relative min-h-screen flex items-center overflow-hidden">
       <motion.div style={{ y }} className="absolute inset-0 z-0">
-        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/50/Brihadeeswarar_temple_in_Thanjavur.jpg/1920px-Brihadeeswarar_temple_in_Thanjavur.jpg" alt="Brihadeeswarar Temple" className="w-full h-full object-cover opacity-25" />
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Shore_Temple_2.jpg/1920px-Shore_Temple_2.jpg" alt="Shore Temple, Mahabalipuram — Pallava Period, 700–728 CE" className="w-full h-full object-cover opacity-25" />
       </motion.div>
       <div className="absolute inset-0 z-0 bg-gradient-to-r from-stone-950 via-stone-950/90 to-transparent" />
       <div className="absolute inset-0 z-0 bg-gradient-to-t from-stone-950 via-transparent to-stone-950/60" />
@@ -55,18 +55,18 @@ function Hero() {
       <motion.div initial={{ opacity: 0, x: 40 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.8, delay: 0.6 }} className="absolute right-8 top-1/2 -translate-y-1/2 hidden xl:block">
         <div className="glass-gold rounded-2xl p-4 w-72">
           <div className="relative rounded-xl overflow-hidden mb-3 h-36">
-            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/50/Brihadeeswarar_temple_in_Thanjavur.jpg/600px-Brihadeeswarar_temple_in_Thanjavur.jpg" alt="Brihadeeswarar Temple" className="w-full h-full object-cover" />
+            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Shore_Temple_2.jpg/640px-Shore_Temple_2.jpg" alt="Shore Temple, Mahabalipuram" className="w-full h-full object-cover" />
             <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
             <div className="absolute bottom-2 left-2 flex gap-1.5"><Badge variant="ar"><Cpu className="h-2.5 w-2.5" />AR</Badge><Badge variant="3d">3D</Badge></div>
           </div>
           <div className="space-y-1.5">
-            <div className="flex items-start justify-between"><h3 className="font-serif text-stone-100 text-sm font-semibold leading-tight">Brihadeeswarar Temple</h3><Badge variant="unesco" className="shrink-0 ml-2">UNESCO</Badge></div>
-            <div className="flex items-center gap-1 text-stone-400 text-xs"><MapPin className="h-3 w-3 text-yellow-600" /><span>Thanjavur, Tamil Nadu</span></div>
-            <div className="flex items-center gap-1 text-stone-500 text-xs"><Clock className="h-3 w-3" /><span>Chola Period · 1010 CE</span></div>
-            <div className="text-xs text-emerald-400 font-semibold">● Excellent · Expert Verified</div>
+            <div className="flex items-start justify-between"><h3 className="font-serif text-stone-100 text-sm font-semibold leading-tight">Shore Temple, Mahabalipuram</h3><Badge variant="unesco" className="shrink-0 ml-2">UNESCO</Badge></div>
+            <div className="flex items-center gap-1 text-stone-400 text-xs"><MapPin className="h-3 w-3 text-yellow-600" /><span>Mahabalipuram, Tamil Nadu</span></div>
+            <div className="flex items-center gap-1 text-stone-500 text-xs"><Clock className="h-3 w-3" /><span>Pallava Period · 700–728 CE</span></div>
+            <div className="text-xs text-emerald-400 font-semibold">● Good · Expert Verified</div>
           </div>
           <div className="mt-3 pt-3 border-t border-white/8">
-            <Link to="/heritage/brihadeeswarar-temple" className="flex items-center justify-between text-xs text-yellow-400 font-semibold hover:text-yellow-300 transition-colors"><span>Explore Site</span><ArrowRight className="h-3.5 w-3.5" /></Link>
+            <Link to="/heritage/mahabalipuram" className="flex items-center justify-between text-xs text-yellow-400 font-semibold hover:text-yellow-300 transition-colors"><span>Explore Site</span><ArrowRight className="h-3.5 w-3.5" /></Link>
           </div>
         </div>
       </motion.div>
@@ -129,7 +129,7 @@ function SeeThePastPromo() {
     <section className="py-24 px-4 sm:px-6">
       <div className="max-w-7xl mx-auto">
         <div className="relative rounded-3xl overflow-hidden">
-          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/50/Brihadeeswarar_temple_in_Thanjavur.jpg/1280px-Brihadeeswarar_temple_in_Thanjavur.jpg" alt="See the Past" className="w-full h-[500px] object-cover opacity-40" />
+          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c0/Rajagiri_citadel_of_Gingee_Fort.jpg/1280px-Rajagiri_citadel_of_Gingee_Fort.jpg" alt="See the Past — Gingee Fort" className="w-full h-[500px] object-cover opacity-40" />
           <div className="absolute inset-0 bg-gradient-to-r from-stone-950 via-stone-950/70 to-transparent" />
           <div className="absolute inset-0 flex items-center">
             <div className="px-8 md:px-16 max-w-2xl">
@@ -138,7 +138,7 @@ function SeeThePastPromo() {
               <p className="text-stone-400 text-base leading-relaxed mb-6">The "SEE THE PAST" experience transports you through time with cinematic transitions, historical reconstructions and immersive storytelling. See temples as they looked when first consecrated.</p>
               <div className="mb-6 p-3 rounded-xl bg-stone-900/60 border border-stone-800 text-xs text-stone-500 inline-block">⚠️ Reconstructions labeled with confidence levels. Not presented as confirmed historical fact.</div>
               <div className="flex gap-3">
-                <Link to="/see-the-past/brihadeeswarar-temple"><Button variant="gold" size="lg" icon={<Play className="h-4 w-4" />}>See the Past</Button></Link>
+                <Link to="/see-the-past/mahabalipuram"><Button variant="gold" size="lg" icon={<Play className="h-4 w-4" />}>See the Past</Button></Link>
                 <Link to="/ar"><Button variant="ghost" size="lg" icon={<Cpu className="h-4 w-4" />}>AR Experience</Button></Link>
               </div>
             </div>

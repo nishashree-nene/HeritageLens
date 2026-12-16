@@ -55,6 +55,7 @@ export function getConfidenceLabel(level: ReconstructionConfidence): string {
 export function getHeritageTypeIcon(type: string): string {
   const icons: Record<string, string> = {
     temple: '🛕', fort: '🏰', palace: '🏯', museum: '🏛️',
+    mosque: '🕌', memorial: '🕊️', religious: '⛪',
     archaeological: '⛏️', sculpture: '🗿', traditional_art: '🎨',
     festival: '🎊', food_heritage: '🍛', handicraft: '🪡', intangible: '🎵',
   };

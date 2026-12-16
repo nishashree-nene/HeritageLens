@@ -1,18 +1,19 @@
 import { useState, useEffect } from 'react';
 import { useParams, Link, useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { MapPin, Calendar, User, Building, Heart, Share2, Volume2, Clock, CheckCircle, Info, ExternalLink, BookOpen, Camera, ArrowLeft, Cpu, Box } from 'lucide-react';
+import { MapPin, Calendar, User, Building, Heart, Share2, Volume2, Clock, CheckCircle, Info, ExternalLink, BookOpen, Camera, ArrowLeft, Cpu, Box, Compass } from 'lucide-react';
 import { Button } from '../components/ui/Button';
 import { Badge } from '../components/ui/Badge';
 import { AIHeritageGuide } from '../components/heritage/AIHeritageGuide';
 import { QuizSection } from '../components/quiz/QuizSection';
+import { LocalCultureGuide } from '../components/heritage/LocalCultureGuide';
 import { getSiteBySlug, getTimelinesForSite, getArtifactsForSite, getStoriesForSite, getQuizzesForSite, getNearbyForSite, getSourcesForSite, getReconstructionsForSite } from '../data/demo/heritage-sites';
 import { useAppStore } from '../store/appStore';
 import { speechService } from '../services/speech/speechService';
 import { getPreservationColor, getPreservationLabel, getVerificationLabel, getConfidenceColor, getConfidenceLabel } from '../utils/helpers';
 import toast from 'react-hot-toast';
 
-const TABS = ['Overview', 'Timeline', 'Artifacts', 'Stories', 'Nearby', 'Sources'];
+const TABS = ['Overview', 'Timeline', 'Artifacts', 'Stories', 'Nearby', 'Discover', 'Sources'];
 
 export default function HeritageDetail() {
   const { slug } = useParams<{ slug: string }>();
@@ -28,7 +29,7 @@ export default function HeritageDetail() {
 
   if (!site) return (
     <div className="min-h-screen flex items-center justify-center">
-      <div className="text-center"><div className="text-5xl mb-4">🏛️</div><h2 className="font-serif text-2xl text-stone-300 mb-2">Heritage site not found</h2><p className="text-stone-500 mb-6">This site isn't in our demo database.</p><Link to="/explore"><Button variant="gold">Explore Heritage</Button></Link></div>
+      <div className="text-center"><div className="text-5xl mb-4">🏛️</div><h2 className="font-serif text-2xl text-stone-300 mb-2">Heritage site not found</h2><p className="text-stone-500 mb-6">This site isn't in our records.</p><Link to="/explore"><Button variant="gold">Explore Heritage</Button></Link></div>
     </div>
   );
 
@@ -97,7 +98,10 @@ export default function HeritageDetail() {
         {/* Tabs */}
         <div className="flex gap-1 overflow-x-auto mb-8 pb-1">
           {TABS.map((tab) => (
-            <button key={tab} onClick={() => setActiveTab(tab)} className={`px-4 py-2 rounded-xl text-sm font-medium whitespace-nowrap transition-all ${activeTab === tab ? 'bg-yellow-500/15 text-yellow-400 border border-yellow-500/30' : 'text-stone-500 hover:text-stone-300 hover:bg-white/5'}`}>{tab}</button>
+            <button key={tab} onClick={() => setActiveTab(tab)} className={`px-4 py-2 rounded-xl text-sm font-medium whitespace-nowrap transition-all ${activeTab === tab ? 'bg-yellow-500/15 text-yellow-400 border border-yellow-500/30' : 'text-stone-500 hover:text-stone-300 hover:bg-white/5'} ${tab === 'Discover' ? 'flex items-center gap-1.5' : ''}`}>
+              {tab === 'Discover' && <Compass className="h-3.5 w-3.5" />}
+              {tab}
+            </button>
           ))}
         </div>
 
@@ -211,6 +215,13 @@ export default function HeritageDetail() {
                 ))}
               </div>
             )}
+          </motion.div>
+        )}
+
+        {/* DISCOVER */}
+        {activeTab === 'Discover' && (
+          <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
+            <LocalCultureGuide siteId={site.id} />
           </motion.div>
         )}
 

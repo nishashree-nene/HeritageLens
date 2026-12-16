@@ -1,110 +1,104 @@
 /**
  * Curated heritage site database used by the backend.
  * IDs match the frontend DEMO_SITES for cross-linking.
+ * Updated: 5 real Tamil Nadu monuments.
  */
 
 export const HERITAGE_DB = [
   {
     id: 'site-001',
-    name: 'Brihadeeswarar Temple',
-    location: 'Thanjavur, Tamil Nadu, India',
-    period: 'Chola Period (985–1014 CE)',
-    style: 'Dravidian',
-    builder: 'Raja Raja Chola I',
-    date: '1010 CE',
-    overview: 'The Brihadeeswarar Temple in Thanjavur is a masterpiece of Chola architecture, built by Raja Raja Chola I in 1010 CE. Its vimana rises 66 meters — the tallest in South India at the time — using interlocking granite blocks without mortar. A UNESCO World Heritage Site since 1987.',
+    name: 'St. Thomas Mount',
+    location: 'Chennai, Tamil Nadu, India',
+    period: 'Ancient to Colonial Period (72 CE – present)',
+    style: 'Colonial Portuguese church architecture',
+    builder: 'Portuguese missionaries (1547 CE church); tradition: St. Thomas the Apostle',
+    date: 'Church: 1547 CE',
+    overview: 'St. Thomas Mount (Parangimalai) is a hillock in Chennai traditionally associated with the martyrdom of St. Thomas the Apostle around 72 CE. The hilltop National Shrine Basilica — elevated to Minor Basilica status in 2025 — has been a Christian pilgrimage destination for nearly two millennia. In 1802, surveyor William Lambton began the Great Trigonometrical Survey of India from this plateau.',
     facts: [
-      'The 80-tonne capstone was placed using a ramp stretching 6 km',
-      'Built without mortar — interlocking granite blocks have stood 1,000+ years',
-      'Inscriptions record salaries of 600+ temple staff in the 11th century',
+      'According to Christian tradition, St. Thomas the Apostle was martyred here around 72 CE',
+      'The 134 steps to the summit were donated by Armenian merchant Coja Petrus Uscan in 1726',
+      'William Lambton began the Great Trigonometrical Survey of India from this hill in 1802',
+      'Pope John Paul II visited the shrine in 1986',
+      'Granted National Shrine status in 2011; elevated to Minor Basilica in 2025',
     ],
-    significance: 'The spiritual and administrative center of the Chola Empire, representing the peak of Tamil art, architecture, and engineering.',
-    visitor_info: 'Open daily 6 AM – 12:30 PM and 4 PM – 8:30 PM. Entry free (foreigners: ₹50 camera fee). Best visited early morning.',
+    significance: 'One of the oldest Christian pilgrimage sites in India, St. Thomas Mount connects Chennai to global apostolic tradition and the early history of Christianity in South Asia.',
+    visitor_info: 'Open daily. Free entry. Modest dress required. 134 steps to the summit. Located adjacent to Chennai International Airport. Accessible by auto-rickshaw and bus from central Chennai.',
   },
   {
     id: 'site-002',
-    name: 'Shore Temple, Mahabalipuram',
+    name: 'Mahabalipuram (Mamallapuram)',
     location: 'Mahabalipuram, Tamil Nadu, India',
-    period: 'Pallava Period (700–728 CE)',
-    style: 'Dravidian (Early Pallava)',
-    builder: 'Narasimhavarman II (Rajasimha)',
-    date: '700–728 CE',
-    overview: 'The Shore Temple is one of the oldest structural stone temples of South India, standing on the Bay of Bengal. Built around 700 CE by the Pallava king Rajasimha, it is part of the UNESCO World Heritage Group of Monuments at Mahabalipuram (1984).',
+    period: 'Pallava Period (7th–8th Century CE)',
+    style: 'Dravidian — Early Pallava rock-cut and structural',
+    builder: 'Narasimhavarman I and Narasimhavarman II (Pallava dynasty)',
+    date: 'Shore Temple: 700–728 CE; Pancha Rathas and Arjuna\'s Penance: 7th Century CE',
+    overview: 'Mahabalipuram is an ancient Pallava port town 60 km south of Chennai, housing a UNESCO World Heritage Site (1984). Its monuments — the Shore Temple, Pancha Rathas, Arjuna\'s Penance, and numerous cave temples — represent the finest examples of early Dravidian architecture. Following the 2004 tsunami, submerged ruins were briefly exposed near the Shore Temple, lending credibility to the ancient "Seven Pagodas" legend.',
     facts: [
-      'One of the oldest structural (not rock-cut) temples in South India',
-      'The 2004 tsunami briefly exposed ancient ruins offshore, supporting the "Seven Pagodas" legend',
-      'Contains shrines to both Shiva and Vishnu — unusual for a single complex',
+      'The Shore Temple (700–728 CE) is one of the oldest free-standing stone temples in South India',
+      'Arjuna\'s Penance is one of the world\'s largest open-air bas-reliefs (approx. 29m × 13m)',
+      'The Pancha Rathas are five monolithic rock-cut temples, each carved from a single boulder',
+      'The 2004 Indian Ocean Tsunami exposed ancient submerged ruins offshore, supporting the "Seven Pagodas" legend',
+      'UNESCO World Heritage Site since 1984 as "Group of Monuments at Mahabalipuram"',
     ],
-    significance: 'The Shore Temple marks the transition from rock-cut to free-standing stone temple architecture in South India.',
-    visitor_info: 'Open daily 6 AM – 6 PM. Entry ₹40 (Indians), ₹600 (foreigners). 60 km from Chennai.',
+    significance: 'Mahabalipuram represents the transition from rock-cut to free-standing stone temple architecture in South India and remains the finest surviving showcase of Pallava artistic genius.',
+    visitor_info: 'Open daily 6 AM – 6 PM. Entry fees apply (check ASI for current rates). Approximately 60 km south of Chennai via the East Coast Road (ECR). Best visited early morning or late afternoon.',
   },
   {
     id: 'site-003',
     name: 'Gingee Fort',
     location: 'Gingee, Villupuram District, Tamil Nadu, India',
     period: 'Multi-period: 9th–18th Century CE',
-    style: 'Military fortification — Dravidian/Maratha',
-    builder: 'Chola dynasty (original); expanded by Vijayanagara, Maratha, Mughal, French',
+    style: 'Military fortification — multiple dynastic phases',
+    builder: 'Chola dynasty (original); expanded by Vijayanagara, Maratha; later held by Mughal, French, British',
     date: '9th Century CE onward',
-    overview: 'Gingee Fort, spread across three rocky hills and 11 sq km, is one of India\'s most formidable fortresses. Called "Troy of the East" by the Marathas, it withstood an 8-year Mughal siege (1689–1698). Built by multiple dynasties including Chola, Vijayanagara, Maratha, Mughal, and French.',
+    overview: 'Gingee Fort, known as the "Troy of the East," is one of India\'s most formidable hilltop fortresses. Spread across three rocky hills — Rajagiri, Krishnagiri, and Chandrayandurg — over 11 sq km, it withstood an approximately 8-year Mughal siege (1689–1698) when Rajaram, son of Shivaji, used it as his capital. It was subsequently held by the French East India Company (1750–1761) before passing to the British.',
     facts: [
-      'Rajaram held it against Aurangzeb\'s full army for 8 years — one of the longest sieges',
-      'The fort spans three hills: Rajagiri (sheer 150-ft cliffs), Krishnagiri, and Chandrayandurg',
-      'French East India Company used it as their South India headquarters (1750–1761)',
+      'Known as "Troy of the East" for its near-impregnability — Rajaram held it against Aurangzeb\'s forces for ~8 years',
+      'The fort spans three hills: Rajagiri, Krishnagiri, and Chandrayandurg, covering over 11 sq km',
+      'Captured by Chhatrapati Shivaji in 1677; used as Maratha capital during the Mughal siege (1689–1698)',
+      'French East India Company used it as South India headquarters (approx. 1750–1761)',
+      'ASI-protected monument; strenuous trek required — wear sturdy footwear',
     ],
-    significance: 'A remarkable example of military architecture and one of the most strategically significant forts in South Indian history.',
-    visitor_info: 'Open daily 9 AM – 5:30 PM. Entry ₹25 (Indians), ₹300 (foreigners). Strenuous climb — wear sturdy shoes.',
+    significance: 'A remarkable example of multi-dynastic military architecture, Gingee Fort witnesses the intersection of Chola, Vijayanagara, Maratha, Mughal, French, and British history in a single site.',
+    visitor_info: 'Open daily approximately 9 AM – 5:30 PM. Entry fees apply (check ASI for current rates). Strenuous climb — sturdy footwear essential. Carry water. Best visited in cool morning hours. About 160 km from Chennai.',
   },
   {
     id: 'site-004',
-    name: 'Meenakshi Amman Temple',
-    location: 'Madurai, Tamil Nadu, India',
-    period: 'Ancient to Nayak Period (6th century BCE – 17th century CE)',
-    style: 'Dravidian — Nayak elaboration',
-    builder: 'Kulashekhara Pandya (original); Nayak rulers (current structure)',
-    date: 'Original: 6th cent BCE; Current: 16th–17th cent CE',
-    overview: 'The Meenakshi Amman Temple in Madurai is one of the world\'s great Hindu temples, covering 45 acres with 14 towering gopurams (the tallest at 52 m). Its 1,000-pillar hall contains musical pillars that produce distinct tones when struck. The temple receives 15,000–30,000 visitors daily.',
+    name: 'Dr. APJ Abdul Kalam National Memorial',
+    location: 'Rameswaram, Tamil Nadu, India',
+    period: 'Modern Era (inaugurated 27 July 2017)',
+    style: 'Blend of Mughal and classical Indian architecture',
+    builder: 'Defence Research and Development Organisation (DRDO)',
+    date: '2017 CE',
+    overview: 'The Dr. APJ Abdul Kalam National Memorial in Rameswaram is a tribute to Dr. A.P.J. Abdul Kalam — aerospace scientist, leader of India\'s missile development programme, and 11th President of India (2002–2007). Designed by DRDO and inaugurated by Prime Minister Narendra Modi on 27 July 2017, it covers 2.11 acres and houses four thematic exhibition halls with 900 paintings, 200 photographs, rocket and missile replicas, and a 45-foot Agni missile replica at the entrance.',
     facts: [
-      'The "1000-pillar hall" actually has 985 pillars — each carved to produce musical tones',
-      '14 gopurams decorated with ~33,000 colorful stucco sculptures',
-      'The temple runs its own gold and jewelry museum with centuries-old artifacts',
+      'Dr. Kalam was born in Rameswaram on 15 October 1931 and is buried here',
+      'He led development of SLV-3 (1980), which placed the Rohini satellite in orbit — India\'s first indigenous space launch',
+      'Led the Integrated Guided Missile Development Programme (Agni, Prithvi, Akash, Trishul, Nag missiles)',
+      'Received the Bharat Ratna — India\'s highest civilian honour — in 1997',
+      'Served as 11th President of India (2002–2007); earned the title "the People\'s President"',
     ],
-    significance: 'The living heart of Madurai city for 2,000+ years, the temple defines Dravidian architecture and remains one of the most visited pilgrimage sites in India.',
-    visitor_info: 'Open daily 5 AM – 12:30 PM and 4 PM – 10 PM. Entry free (museum: ₹50). Non-Hindus may access outer areas.',
+    significance: 'The memorial honours one of India\'s greatest scientific and humanitarian figures, serving as an educational and inspirational landmark for students and young innovators across the nation.',
+    visitor_info: 'Open daily (verify current hours with Tamil Nadu Tourism). Located in Peikarumbu, Rameswaram. Entry fees may apply — verify with DRDO/Tamil Nadu Tourism. Rameswaram is approximately 600 km from Chennai.',
   },
   {
     id: 'site-005',
-    name: 'Thanjavur Maratha Palace',
-    location: 'Thanjavur, Tamil Nadu, India',
-    period: 'Nayak/Maratha Period (16th–19th Century CE)',
-    style: 'Hybrid: Dravidian + Maratha + European',
-    builder: 'Achuthappa Nayak (original); expanded by Maratha kings',
-    date: 'c. 1550 CE onward',
-    overview: 'The Thanjavur Palace is a sprawling royal complex adjacent to the Brihadeeswarar Temple. Built by the Nayak dynasty and later expanded by Maratha rulers, it houses the Royal Museum (Chola bronzes), Saraswati Mahal Library (50,000+ manuscripts), and the Art Gallery.',
+    name: 'Walajah Big Mosque (Triplicane)',
+    location: 'Triplicane, Chennai, Tamil Nadu, India',
+    period: 'Late 18th Century CE (1795)',
+    style: 'Mughal-influenced mosque architecture; granite construction',
+    builder: 'Family of Muhammad Ali Khan Wallajah, Nawab of Arcot',
+    date: '1795 CE',
+    overview: 'The Walajah Big Mosque (Triplicane Big Mosque) is the largest and one of the oldest mosques in Chennai, completed in 1795 by the family of Muhammad Ali Khan Wallajah, Nawab of Arcot. Built entirely of granite without iron or wooden structural elements, it features two minarets (the taller at 40 metres) and two gold-plated domes. A Persian chronogram at the entrance was written by the Nawab\'s Hindu Munshi — symbolising the site\'s tradition of religious coexistence. Administered by the Prince of Arcot Endowments Trust.',
     facts: [
-      'Saraswati Mahal Library holds 50,000+ manuscripts including rare palm-leaf records',
-      'The Art Gallery displays over 1,000 Chola bronze statues — the world\'s finest collection',
-      'The 7-storey Goodagopuram (Bell Tower) offers panoramic views of Thanjavur',
+      'Completed in 1795 by the family of Muhammad Ali Khan Wallajah, Nawab of Arcot',
+      'Built entirely of granite without iron or wooden structural elements',
+      'Features two minarets (the taller reaching 40 metres) and two gold-plated domes',
+      'The Persian inscription at the entrance was written by the Hindu Munshi (secretary) of the Nawab',
+      'Largest mosque in Chennai; recently renovated (2024–2025) by Prince of Arcot Endowments Trust',
     ],
-    significance: 'The palace complex preserves the administrative, cultural, and artistic legacy of the Chola, Nayak, and Maratha dynasties in a single site.',
-    visitor_info: 'Palace open daily 9 AM – 6 PM (closed Fridays). Museum entry ₹10 (Indians), ₹250 (foreigners). Photography allowed.',
-  },
-  {
-    id: 'site-006',
-    name: 'Taj Mahal',
-    location: 'Agra, Uttar Pradesh, India',
-    period: 'Mughal Period (1632–1653 CE)',
-    style: 'Mughal — Persian and Indian synthesis',
-    builder: 'Mughal Emperor Shah Jahan',
-    date: '1632–1653 CE',
-    overview: 'The Taj Mahal is an ivory-white marble mausoleum built by Mughal Emperor Shah Jahan in memory of his wife Mumtaz Mahal. Completed in 1653 CE, it stands on the southern bank of the Yamuna river in Agra and is a UNESCO World Heritage Site.',
-    facts: [
-      '20,000 artisans from across India, Persia, and Central Asia worked for 21 years',
-      'The minarets are slightly angled outward to fall away from the tomb in an earthquake',
-      'The marble changes color through the day — pinkish at dawn, white at noon, golden at sunset',
-    ],
-    significance: 'Widely regarded as the finest example of Mughal architecture and a universal symbol of love, the Taj Mahal is India\'s most visited monument.',
-    visitor_info: 'Open Sat–Thu, sunrise to sunset. Closed Fridays. Entry ₹50 (Indians), ₹1,100 (foreigners). No photography inside the mausoleum.',
+    significance: 'The Walajah Mosque is not only a major architectural landmark in Chennai but also a living symbol of the city\'s multi-religious heritage and the tradition of cultural coexistence maintained since the 18th century.',
+    visitor_info: 'Active place of worship — open to visitors with appropriate respect and modest dress (cover head and shoulders; remove footwear). Located on Triplicane High Road, Chennai. Most accessible by auto-rickshaw or bus. Particularly busy during Bakrid and Ramzan festivals.',
   },
 ];
 
@@ -112,80 +106,120 @@ export const HERITAGE_DB = [
 export const KNOWLEDGE_BASE = {
   'site-001': {
     'who built': {
-      en: 'Brihadeeswarar Temple was built by Raja Raja Chola I of the Chola dynasty, completed in 1010 CE. He was the most powerful ruler of the Chola Empire and dedicated this temple to Lord Shiva. The temple is also known as Peruvudaiyar Kovil or the "Big Temple."',
-      ta: 'பிரகதீஸ்வரர் கோயில் சோழ வம்சத்தின் ராஜராஜ சோழன் I ஆல் 1010 CE இல் கட்டப்பட்டது. இந்த கோயில் "பெரிய கோவில்" என்றும் அழைக்கப்படுகிறது மற்றும் சிவபெருமானுக்கு அர்ப்பணிக்கப்பட்டது.',
+      en: 'According to Christian tradition, St. Thomas the Apostle came to this hill around 72 CE. The Portuguese missionary Gaspar Coelho built the main church in 1547 CE, dedicating it to Our Lady of the Mount. Earlier, in 1523, Diego Fernandes had built a smaller oratory on the same site.',
+      ta: 'கிறிஸ்தவ பாரம்பரியத்தின்படி, புனித தோமையார் 72 CE இல் இந்த மலைக்கு வந்தார். போர்த்துகீசிய மிஷனரி கஸ்பர் கோயெல்யோ 1547 CE இல் முதன்மை தேவாலயம் கட்டினார்.',
     },
-    'how tall': {
-      en: 'The vimana (main tower) of Brihadeeswarar Temple rises to 66 meters (216 feet), making it one of the tallest temple towers in South India. It has 13 progressively receding stories and is topped by an 80-tonne monolithic granite capstone called the kumbam.',
-      ta: 'பிரகதீஸ்வரர் கோயிலின் விமானம் 66 மீட்டர் (216 அடி) உயரமுள்ளது. 13 படிகட்டு கட்டமைப்புகள் மற்றும் 80 டன் கிரானைட் கும்பம் உச்சியில் உள்ளது.',
+    'history': {
+      en: 'St. Thomas Mount has been a pilgrimage site for nearly 2,000 years. The Portuguese built the current church in 1547. In 1726, Armenian merchant Coja Petrus Uscan donated the 134 steps. In 1802, William Lambton began the Great Trigonometrical Survey of India from here. Pope John Paul II visited in 1986. Granted National Shrine status in 2011.',
+      ta: 'புனித தோமையார் மலை கிட்டத்தட்ட 2,000 ஆண்டுகளாக யாத்திரை தளமாக உள்ளது. போர்த்துகீசியர்கள் 1547 இல் தேவாலயம் கட்டினர். 1802 இல் இந்த மலையிலிருந்து இந்தியாவின் பெரும் திரிகோணமிதி அளவெடுப்பு தொடங்கியது.',
     },
-    'architecture': {
-      en: 'Brihadeeswarar Temple is a masterpiece of Dravidian architecture. It was built using interlocking granite blocks without mortar — a technique that has kept the structure standing for 1,000+ years. The base platform is 6.3m high, the tower has 13 stories, and the 80-tonne capstone was placed via a 6km-long ramp.',
-      ta: 'இந்த கோயில் திராவிட கட்டிடக்கலையின் மேதைத்துவமான படைப்பு. சாந்து இல்லாமல் ஒன்றினொன்று பிணைந்த கிரானைட் கற்களால் கட்டப்பட்டது.',
-    },
-    'when': {
-      en: 'The temple was built between approximately 1003 CE and 1010 CE during the reign of Raja Raja Chola I. It has stood for over 1,000 years and is still an active place of worship.',
-      ta: 'கோயில் 1003 CE மற்றும் 1010 CE இடையில் ராஜராஜ சோழன் I ஆட்சியில் கட்டப்பட்டது. 1000 ஆண்டுகளுக்கும் மேலாக நிலைத்து நிற்கிறது.',
-    },
-    'nearby': {
-      en: 'Nearby attractions in Thanjavur: (1) Thanjavur Palace & Royal Museum (Chola bronzes), (2) Saraswati Mahal Library (50,000+ manuscripts), (3) Thanjavur Art Gallery, (4) Schwartz Church, (5) Sangeetha Mahal. The palace is a 10-minute walk from the temple.',
-      ta: 'அருகில்: தஞ்சாவூர் அரண்மனை அருங்காட்சியகம், சரஸ்வதி மகால் நூலகம், கலை திரட்டகம். கோயிலிலிருந்து 10 நிமிட நடை தூரம்.',
-    },
-    'unesco': {
-      en: 'Brihadeeswarar Temple was inscribed as a UNESCO World Heritage Site in 1987 as part of the "Great Living Chola Temples" cluster, along with Gangaikonda Cholapuram and Airavatesvara Temple.',
-      ta: '1987 ஆம் ஆண்டு "உயிருள்ள சோழ கோயில்கள்" கொத்தில் ஒன்றாக யுனெஸ்கோ உலக பாரம்பரிய தளமாக நியமிக்கப்பட்டது.',
+    'steps': {
+      en: 'There are 134 steps leading to the summit, donated by Armenian merchant Coja Petrus Uscan in 1726. The 14 Stations of the Cross are positioned along the ascent.',
+      ta: '1726 இல் அர்மேனிய வணிகர் கோஜா பெட்ரஸ் உஸ்கன் நன்கொடையாக வழங்கிய 134 படிகள் உள்ளன. 14 சிலுவை நிலையங்கள் படிக்கட்டுகளில் அமைந்துள்ளன.',
     },
     'visit': {
-      en: 'Visiting hours: 6 AM – 12:30 PM and 4 PM – 8:30 PM daily. Entry is free for all visitors. Camera fee ₹50 for foreigners. Dress code: modest clothing required. Best time to visit: early morning or post-5 PM for the golden light.',
-      ta: 'திறந்திருக்கும் நேரம்: காலை 6 மணி – மதியம் 12:30 மற்றும் மாலை 4 மணி – இரவு 8:30. நுழைவு இலவசம். பண்டிகை காலங்களில் ஆயிரக்கணக்கான பக்தர்கள் வருவார்கள்.',
+      en: 'St. Thomas Mount is open daily. Entry is free. Modest dress is required — shoulders and knees covered. The hill is adjacent to Chennai International Airport, making it easy to visit before or after a flight. A 134-step climb reaches the summit shrine.',
+      ta: 'புனித தோமையார் மலை தினமும் திறந்திருக்கும். நுழைவு இலவசம். ஆடை நேர்மையாக இருக்க வேண்டும். சென்னை சர்வதேச விமான நிலையத்திற்கு அருகில் உள்ளது. 134 படிகள் ஏறி மலையுச்சி ஆலயத்தை சென்றடையலாம்.',
+    },
+    'survey': {
+      en: 'In 1802, surveyor William Lambton began the Great Trigonometrical Survey of India from the plateau of St. Thomas Mount. This survey eventually led to the precise measurement of Everest and other Himalayan peaks — a landmark in the history of Indian and global science.',
+      ta: '1802 இல் வில்லியம் லாம்ப்டன் புனித தோமையார் மலையிலிருந்து இந்தியாவின் பெரும் திரிகோணமிதி அளவெடுப்பை தொடங்கினார். இந்த அளவெடுப்பு பின்னாளில் எவரெஸ்ட் உயரத்தை கணக்கிட உதவியது.',
+    },
+    'pope': {
+      en: 'Pope John Paul II visited St. Thomas Mount Church on 5 February 1986, during his papal visit to India. This visit underscored the global spiritual significance of the shrine.',
+      ta: 'திருத்தந்தை ஜான் பால் II 1986 பிப்ரவரி 5 அன்று புனித தோமையார் மலை தேவாலயத்தை தரிசித்தார்.',
     },
   },
   'site-002': {
     'who built': {
-      en: 'The Shore Temple was built by Narasimhavarman II (also called Rajasimha) of the Pallava dynasty around 700–728 CE. He was a great patron of arts and architecture who initiated the shift from rock-cut to free-standing stone temples.',
-      ta: 'கடற்கரை கோயில் பல்லவ வம்சத்தின் நரசிம்மவர்மன் II (ராஜசிம்மன்) ஆல் 700-728 CE இல் கட்டப்பட்டது.',
+      en: 'The Shore Temple was built by Narasimhavarman II (Rajasimha) of the Pallava dynasty around 700–728 CE. The Pancha Rathas and cave temples were begun under Narasimhavarman I (Mamalla). The entire complex represents the Pallava dynasty\'s patronage of art and architecture.',
+      ta: 'கடற்கரை கோயில் பல்லவ வம்சத்தின் நரசிம்மவர்மன் II (ராஜசிம்மன்) ஆல் 700-728 CE இல் கட்டப்பட்டது. பஞ்ச ரதங்கள் நரசிம்மவர்மன் I ஆட்சியில் தொடங்கப்பட்டன.',
     },
     'seven pagodas': {
-      en: 'Ancient texts and 17th-century European sailors mentioned "Seven Pagodas" at Mahabalipuram, suggesting a cluster of temples existed. The 2004 Indian Ocean Tsunami temporarily exposed stone walls and structural remains on the seabed, supporting this legend. Underwater surveys found granite blocks and carved pillars offshore.',
-      ta: '2004 சுனாமி கடலடியில் பழங்கால கட்டமைப்புகளை வெளிப்படுத்தியது, ஏழு தேவாலயங்களின் புராணக்கதையை உறுதிப்படுத்துகிறது.',
+      en: 'Ancient texts and 17th-century European sailors described "Seven Pagodas" at Mahabalipuram. The 2004 Indian Ocean Tsunami caused the sea to recede dramatically, briefly exposing stone walls, carved blocks, and foundations on the seabed. The Archaeological Survey of India confirmed these as ancient structural ruins supporting the legend.',
+      ta: '2004 சுனாமி கடலை பின்வாங்கச் செய்து கடலடியில் கல் சுவர்களை, செதுக்கப்பட்ட தொகுதிகளை வெளிப்படுத்தியது. ஏழு தேவாலயங்களின் புராணக்கதையை இது உறுதிப்படுத்துகிறது.',
     },
-    'tsunami': {
-      en: 'Following the devastating 2004 Indian Ocean Tsunami, the sea temporarily receded at Mahabalipuram, revealing ancient stone walls, carved blocks, and structural foundations on the seabed. Archaeological Survey teams confirmed these as 7th–8th century CE ruins, supporting the "Seven Pagodas" legend.',
-      ta: '2004 சுனாமிக்குப் பிறகு கடல் பின்வாங்கி 7-8ஆம் நூற்றாண்டு சிதைவுகளை வெளிப்படுத்தியது.',
+    'pancha rathas': {
+      en: 'The Pancha Rathas (Five Rathas) are five monolithic rock-cut temples, each carved from a single large granite boulder. Named after the five Pandava brothers (Dharmaraja, Bhima, Arjuna, Nakula, Sahadeva) and Draupadi, they were never completed and likely served as architectural prototypes for later Dravidian temples.',
+      ta: 'பஞ்ச ரதங்கள் ஒவ்வொன்றும் ஒற்றை பாறையில் இருந்து செதுக்கப்பட்ட ஐந்து கோயில்கள். ஐந்து பாண்டவர்கள் மற்றும் திரவுபதியின் பெயரில் அழைக்கப்படுகின்றன.',
+    },
+    'arjuna penance': {
+      en: "Arjuna's Penance (also called the Descent of the Ganges) is one of the world's largest open-air bas-reliefs, carved into two giant boulders approximately 29m × 13m. It depicts the descent of the River Ganga with hundreds of figures — gods, humans, animals, and celestial beings.",
+      ta: 'அர்ஜுனன் தவம் (கங்கை அவதரணம்) உலகின் மிகப்பெரிய திறந்தவெளி கல்நிறைவுகளில் ஒன்று. சுமார் 29மீ × 13மீ அளவுள்ள இரண்டு பாறைகளில் நூற்றுக்கணக்கான உருவங்கள் செதுக்கப்பட்டுள்ளன.',
+    },
+    'visit': {
+      en: 'Mahabalipuram is approximately 60 km south of Chennai via the East Coast Road (ECR). Open daily 6 AM – 6 PM. Entry fees apply — check ASI for current rates. Best visited early morning. The beach near the Shore Temple is pleasant in the evenings.',
+      ta: 'மாமல்லபுரம் சென்னையிலிருந்து 60 கிமீ தூரத்தில் கிழக்கு கடற்கரை சாலை வழியாக உள்ளது. தினமும் காலை 6 மணி முதல் மாலை 6 மணி வரை திறந்திருக்கும்.',
+    },
+    'when': {
+      en: 'Shore Temple: c. 700–728 CE. Pancha Rathas and Arjuna\'s Penance: 7th century CE, Pallava period. UNESCO World Heritage Site since 1984.',
+      ta: 'கடற்கரை கோயில்: 700-728 CE. பஞ்ச ரதங்கள் மற்றும் அர்ஜுனன் தவம்: 7ஆம் நூற்றாண்டு CE. 1984 முதல் யுனெஸ்கோ உலக பாரம்பரிய தளம்.',
     },
   },
   'site-003': {
     'troy': {
-      en: 'Gingee earned the name "Troy of the East" due to its near-impregnability. The fort spans three rocky hills with sheer 150-foot cliffs, triple defensive walls, a granary that stored 7 years of provisions, and a well designed to resist poisoning. Aurangzeb\'s full Mughal army besieged it for 8 years without success.',
-      ta: 'மூன்று மலைகளில் கட்டப்பட்டது, 150 அடி செங்குத்தான பாறைகள் மற்றும் மூன்று நிலை பாதுகாப்பு சுவர்கள் உடையது. ஔரங்கசீப்பின் முழு படையும் 8 ஆண்டுகள் முற்றுகையிட்டும் கைப்பற்ற முடியவில்லை.',
+      en: 'Gingee earned the name "Troy of the East" due to its near-impregnability. The fort spans three rocky hills with near-sheer cliffs, multiple defensive walls, and granaries that could sustain a garrison for years. Rajaram (son of Shivaji) held it against Aurangzeb\'s Mughal forces for approximately eight years (1689–1698).',
+      ta: 'மூன்று பாறை மலைகள், செங்குத்தான மேட்டுகள் மற்றும் ஆண்டுகளுக்கு போதுமான தானியக் கிடங்கு கொண்ட செஞ்சி "கிழக்கின் ட்ராய்" என்று அழைக்கப்படுகிறது.',
     },
-    'maratha': {
-      en: 'In 1677, Chhatrapati Shivaji captured Gingee Fort. After Shivaji\'s death, his son Rajaram used Gingee as his capital while evading Mughal Emperor Aurangzeb\'s forces. The Mughal siege lasted 8 years (1689–1698) — one of the longest in South Indian history — and the fort finally fell when Rajaram escaped to Satara.',
-      ta: '1677 இல் சிவாஜி கோட்டையை கைப்பற்றினார். அவரது மகன் ராஜாராம் 1689-1698 வரை ஔரங்கசீப்பின் படையிடமிருந்து இந்த கோட்டையை பாதுகாத்தார்.',
+    'who built': {
+      en: 'Originally built by the Chola dynasty in approximately the 9th century CE. Substantially expanded by the Vijayanagara Empire in the 15th century. Captured by Shivaji (1677), then used as the Maratha capital by Rajaram during the Mughal siege (1689–1698). Held by the French East India Company (1750–1761), then by the British from 1761.',
+      ta: '9ஆம் நூற்றாண்டில் சோழர்கள் கட்டினார்கள். 15ஆம் நூற்றாண்டில் விஜயநகரம் விரிவுபடுத்தியது. 1677 இல் சிவாஜி கைப்பற்றினார். 1750-1761 வரை பிரெஞ்சு கிழக்கிந்திய கம்பெனி வைத்திருந்தது.',
+    },
+    'siege': {
+      en: 'After Shivaji\'s death, his son Rajaram used Gingee Fort as his headquarters. Aurangzeb\'s general Zulfikar Khan besieged the fort for approximately eight years (1689–1698) — one of the longest sieges in South Indian history. The fort\'s granaries and natural defences enabled this remarkable resistance.',
+      ta: 'ராஜாராம் கோட்டையை தலைமையிடமாக பயன்படுத்தினார். ஔரங்கசீப்பின் படை சுமார் 8 ஆண்டுகள் முற்றுகையிட்டது. இது தென்னிந்திய வரலாற்றில் நீண்ட முற்றுகைகளில் ஒன்று.',
+    },
+    'french': {
+      en: 'The French East India Company held Gingee Fort as their South India headquarters between approximately 1750 and 1761, recognising its immense strategic value. British forces captured it from the French in 1761.',
+      ta: 'பிரெஞ்சு கிழக்கிந்திய கம்பெனி 1750-1761 வரை செஞ்சியை தென்னிந்தியா தலைமையிடமாக வைத்திருந்தது. 1761 இல் ஆங்கிலேயர்கள் கைப்பற்றினர்.',
+    },
+    'visit': {
+      en: 'Open daily approximately 9 AM – 5:30 PM. Strenuous climb — wear sturdy footwear and carry water. Best visited in the early morning. About 160 km from Chennai via Tindivanam. Entry fees apply (check ASI for current rates).',
+      ta: 'தினமும் திறந்திருக்கும். தீவிரமான ஏறல் — வலுவான காலணிகள் அணியவும், தண்ணீர் கொண்டு செல்லவும். சென்னையிலிருந்து சுமார் 160 கிமீ தூரம்.',
     },
   },
   'site-004': {
-    'gopuram': {
-      en: 'The Meenakshi Temple has 14 gopurams (gateway towers). The four outer gopurams are the tallest: the tallest (south) is 52 meters (170 ft). All gopurams are covered with thousands of brightly painted stucco sculptures of deities, mythological figures, and animals.',
-      ta: 'மீனாட்சி கோவிலில் 14 கோபுரங்கள் உள்ளன. மிக உயரமான தென் கோபுரம் 52 மீட்டர் (170 அடி) உயரமுள்ளது. ஆயிரக்கணக்கான வண்ணமயமான சிற்பங்கள் மூடியுள்ளன.',
+    'who is kalam': {
+      en: 'Dr. A.P.J. Abdul Kalam (1931–2015) was born in Rameswaram, Tamil Nadu. He was a pioneering aerospace scientist who led India\'s Satellite Launch Vehicle (SLV-3) programme and the Integrated Guided Missile Development Programme (IGMDP). He served as the 11th President of India (2002–2007) and received the Bharat Ratna in 1997. He is remembered as "the People\'s President" for his dedication to inspiring young students.',
+      ta: 'டாக்டர் ஏ.பி.ஜே. அப்துல் கலாம் (1931-2015) ரமேஸ்வரத்தில் பிறந்தார். SLV-3 மற்றும் IGMDP திட்டங்களை வழிநடத்தினார். 2002-2007 வரை இந்தியாவின் 11வது குடியரசுத் தலைவராக பணியாற்றினார்.',
     },
-    'musical pillars': {
-      en: 'The "1000-pillar Hall" (actually 985 pillars) was built around 1569 CE. Each pillar is carved from a single granite block and produces a distinct musical tone when struck gently — believed to represent the 7 musical notes (saptaswara). This unique acoustic property has never been fully explained.',
-      ta: 'ஆயிரம் தூண்கள் மண்டபம் (உண்மையில் 985 தூண்கள்) 1569 CE இல் கட்டப்பட்டது. ஒவ்வொரு தூணும் தட்டப்படும்போது தனித்துவமான இசை ஒலியை தருகிறது.',
+    'memorial': {
+      en: 'The Dr. APJ Abdul Kalam National Memorial was designed and built by DRDO and inaugurated by Prime Minister Narendra Modi on 27 July 2017. It covers 2.11 acres in Peikarumbu, Rameswaram. The architecture blends Mughal and classical Indian styles as a symbol of national integration. Four exhibition halls display 900 paintings, 200 photographs, missile replicas, and life-sized sculptures of Kalam.',
+      ta: 'DRDO வடிவமைத்த நினைவிடம் 2017 ஜூலை 27 அன்று திறக்கப்பட்டது. நான்கு கண்காட்சி அரங்குகளில் 900 ஓவியங்கள், 200 புகைப்படங்கள், ஏவுகணை பிரதிகள் உள்ளன.',
     },
-    'who is meenakshi': {
-      en: 'Meenakshi is the presiding deity of Madurai — a form of Parvati (consort of Shiva) described in Tamil texts as a warrior princess born to the Pandya king. The name "Meenakshi" means "fish-eyed" — symbolizing divine beauty in classical Tamil literature.',
-      ta: 'மீனாட்சி என்பது மதுரையின் தெய்வம் — பார்வதியின் ஒரு வடிவம். "மீனாட்சி" என்பது "மீன் கண்களை கொண்டவள்" என்று பொருள்படும்.',
+    'missiles': {
+      en: 'Kalam led India\'s missile development through the Integrated Guided Missile Development Programme (IGMDP), which produced the Agni (ballistic missile), Prithvi (surface-to-surface), Akash (surface-to-air), Trishul (quick-reaction), and Nag (anti-tank) missile systems. A 45-foot Agni missile replica stands at the entrance of the memorial.',
+      ta: 'கலாம் IGMDP திட்டத்தின் மூலம் அக்னி, பிருத்வி, ஆகாஷ், திரிஷூல் மற்றும் நாக் ஏவுகணைகளை வளர்த்தெடுத்தார். நினைவிட நுழைவாயிலில் 45 அடி உயர அக்னி ஏவுகணை பிரதி நிற்கிறது.',
+    },
+    'visit': {
+      en: 'The memorial is located in Peikarumbu, Rameswaram, Tamil Nadu. Open daily (verify current hours). Entry fees may apply — check with Tamil Nadu Tourism or DRDO. Rameswaram is approximately 600 km from Chennai. The Ramanathaswamy Temple is about 3.5 km away.',
+      ta: 'நினைவிடம் ரமேஸ்வரம், பெய்கரும்பில் உள்ளது. சென்னையிலிருந்து சுமார் 600 கிமீ தூரம். ராமநாதசுவாமி கோயில் 3.5 கிமீ தூரத்தில் உள்ளது.',
+    },
+    'bharat ratna': {
+      en: 'Dr. Kalam received the Bharat Ratna — India\'s highest civilian honour — in 1997 for his outstanding contributions to science, technology, and national service. He was the first scientist to receive this honour who had also served as President of India.',
+      ta: '1997 இல் டாக்டர் கலாம் இந்தியாவின் மிக உயரிய தேசிய விருதான பாரத ரத்னா பெற்றார்.',
     },
   },
   'site-005': {
-    'library': {
-      en: 'Saraswati Mahal Library, founded in the 16th century, is one of Asia\'s oldest libraries still in use. It houses over 50,000 manuscripts — palm-leaf, paper, and vellum — in Sanskrit, Tamil, Telugu, Marathi, and other languages. Rare texts include Ayurvedic medicine treatises, astronomical charts, and illustrated botanical works.',
-      ta: 'சரஸ்வதி மகால் நூலகம் 16ஆம் நூற்றாண்டில் நிறுவப்பட்டது. 50,000+ கையெழுத்துப் பிரதிகளை கொண்டுள்ளது — ஓலைச்சுவடி, காகிதம் மற்றும் தோல் வடிவங்களில்.',
+    'who built': {
+      en: 'The Walajah Big Mosque was completed in 1795 by the family of Muhammad Ali Khan Wallajah, the Nawab of Arcot. The Nawab had moved to the Triplicane area of Madras around 1768, bringing a large Muslim community with him. The mosque is now administered by the Prince of Arcot Endowments Trust.',
+      ta: 'வாலாஜா பெரிய மசூதி 1795 இல் ஆற்காட்டு நவாப் முகம்மது அலி கான் வாலாஜாவின் குடும்பத்தினரால் நிறைவடைந்தது.',
     },
-    'bronzes': {
-      en: 'The Thanjavur Art Gallery inside the palace houses one of the world\'s finest collections of Chola bronze sculptures (9th–12th century CE). Over 1,000 bronzes are on display, including famous Nataraja (Shiva as Lord of Dance) figures, Parvati sculptures, and rare Vishnu forms. These were cast using the lost-wax (cire perdue) process.',
-      ta: 'அரண்மனையில் உள்ள கலை திரட்டகம் 1,000+ சோழ வெண்கல சிலைகளை கொண்டுள்ளது. நடராஜர், பார்வதி மற்றும் விஷ்ணு சிலைகள் குறிப்பிடத்தக்கவை.',
+    'architecture': {
+      en: 'The Walajah Mosque is built entirely of granite without using iron or wooden structural elements — a remarkable technical achievement. It features two minarets (the taller reaching 40 metres), two gold-plated domes, a large prayer hall, a courtyard, and a temple tank to the north. The Mughal architectural style is visible in the minarets and domes.',
+      ta: 'மசூதி முழுவதும் கிரானைட்டால் கட்டப்பட்டது — இரும்பு அல்லது மர கட்டமைப்பு இல்லாமல். இரண்டு மினார்கள் (40 மீட்டர் உயரம்), இரண்டு தங்க முலாம் குவிமாடங்கள் சிறப்பம்சங்கள்.',
+    },
+    'hindu munshi': {
+      en: 'The Persian chronogram at the entrance to the prayer hall was written by Raja Makhhan Lal Bahdur Khirat, the Hindu Munshi (private secretary) of the Nawab. This reflects the tradition of religious coexistence in the Nawab\'s court. Today, a significant portion of the mosque\'s administrative staff are still Hindus — a tradition maintained for over two centuries.',
+      ta: 'தொழுகை அரங்கின் நுழைவாயிலில் உள்ள பாரசீக கல்வெட்டை நவாப்பின் இந்து முன்சி ராஜா மக்கான் லால் எழுதினார். இன்றும் மசூதியின் நிர்வாகிகளில் இந்துக்கள் அடங்கியிருக்கின்றனர்.',
+    },
+    'visit': {
+      en: 'The Walajah Big Mosque is an active place of worship on Triplicane High Road, Chennai. Visitors should dress modestly (cover head and shoulders, remove footwear). It is particularly busy during Bakrid and Ramzan. The recently renovated mosque (2024–2025) is easily accessible by bus or auto-rickshaw from central Chennai.',
+      ta: 'திருவல்லிக்கேணி உயர் சாலையில் உள்ள வாலாஜா பெரிய மசூதி ஒரு செயலில் உள்ள வழிபாட்டு இடம். கண்ணியமான ஆடை அணியவும், தலையை மூடவும், காலணிகளை கழற்றவும்.',
+    },
+    'renovation': {
+      en: 'The Walajah Big Mosque underwent a major renovation in 2024–2025, carried out by the Prince of Arcot Endowments Trust. The mosque was reopened to much celebration as a renewed landmark of Chennai\'s heritage.',
+      ta: '2024-2025 இல் ஆற்காட்டு இளவரசர் அறக்கட்டளை பெரும் புனரமைப்பை நிறைவு செய்தது. மசூதி சென்னையின் பாரம்பரிய அடையாளமாக மீண்டும் திறக்கப்பட்டது.',
     },
   },
 };

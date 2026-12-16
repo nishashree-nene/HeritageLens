@@ -8,11 +8,12 @@ import { getHeritageTypeIcon } from '../utils/helpers';
 import { useAppStore } from '../store/appStore';
 
 const CATEGORIES = [
-  { id: 'all', label: 'All Sites', labelTa: 'அனைத்தும்' },
-  { id: 'temple', label: 'Temples', labelTa: 'கோயில்கள்' },
-  { id: 'fort', label: 'Forts', labelTa: 'கோட்டைகள்' },
-  { id: 'palace', label: 'Palaces', labelTa: 'அரண்மனைகள்' },
-  { id: 'museum', label: 'Museums', labelTa: 'அருங்காட்சியகங்கள்' },
+  { id: 'all',       label: 'All Sites',  labelTa: 'அனைத்தும்' },
+  { id: 'temple',   label: 'Temples',    labelTa: 'கோயில்கள்' },
+  { id: 'fort',     label: 'Forts',      labelTa: 'கோட்டைகள்' },
+  { id: 'mosque',   label: 'Mosques',    labelTa: 'மசூதிகள்' },
+  { id: 'memorial', label: 'Memorials',  labelTa: 'நினைவிடங்கள்' },
+  { id: 'religious', label: 'Shrines',   labelTa: 'ஆலயங்கள்' },
 ];
 
 export default function Explore() {
@@ -76,7 +77,7 @@ export default function Explore() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 py-8">
         <div className="flex items-center justify-between mb-6">
           <p className="text-stone-500 text-sm">{filtered.length} {language === 'ta' ? 'தளங்கள்' : 'sites found'}{hasFilters && <span className="text-stone-600 ml-1">(filtered)</span>}</p>
-          <div className="text-xs text-stone-600 bg-stone-900 border border-stone-800 rounded-lg px-3 py-1.5">🔬 Demo — 5 Tamil Nadu heritage sites</div>
+          <div className="text-xs text-stone-600 bg-stone-900 border border-stone-800 rounded-lg px-3 py-1.5">5 Tamil Nadu heritage sites</div>
         </div>
         {filtered.length === 0 ? (
           <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="text-center py-20">

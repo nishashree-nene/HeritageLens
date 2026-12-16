@@ -1,6 +1,6 @@
 export type UserRole = 'visitor' | 'student' | 'contributor' | 'expert' | 'admin';
 export type Language = 'en' | 'ta';
-export type HeritageType = 'temple' | 'fort' | 'palace' | 'museum' | 'archaeological' | 'sculpture' | 'traditional_art' | 'festival' | 'food_heritage' | 'handicraft' | 'intangible';
+export type HeritageType = 'temple' | 'fort' | 'palace' | 'museum' | 'archaeological' | 'sculpture' | 'traditional_art' | 'festival' | 'food_heritage' | 'handicraft' | 'intangible' | 'mosque' | 'memorial' | 'religious';
 export type PreservationStatus = 'excellent' | 'good' | 'fair' | 'poor' | 'at_risk';
 export type VerificationStatus = 'verified' | 'partial' | 'interpretive' | 'pending' | 'rejected';
 export type ContributionStatus = 'pending' | 'under_verification' | 'approved' | 'rejected';
@@ -52,7 +52,7 @@ export interface Artifact {
 
 export interface HeritageSource {
   id: string; heritage_site_id: string; title: string;
-  source_type: 'archaeological' | 'literary' | 'inscription' | 'photographic' | 'scholarly' | 'government';
+  source_type: 'archaeological' | 'literary' | 'inscription' | 'photographic' | 'scholarly' | 'government' | 'reference';
   url?: string; citation: string; publisher?: string; year?: string;
 }
 
@@ -64,7 +64,7 @@ export interface Story {
 
 export interface NearbyPlace {
   id: string; heritage_site_id: string; name: string;
-  category: 'monument' | 'museum' | 'artisan' | 'handicraft' | 'performance' | 'food' | 'festival' | 'accessibility';
+  category: 'monument' | 'museum' | 'artisan' | 'handicraft' | 'performance' | 'food' | 'festival' | 'accessibility' | 'landmark';
   latitude: number; longitude: number; distance: number; description: string;
   image_url?: string; opening_info?: string;
 }
