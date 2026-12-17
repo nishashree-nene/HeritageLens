@@ -122,9 +122,19 @@ export interface RecognitionResult {
   builder?: string | null;
   cultural_significance?: string | null;
   visitor_info?: string | null;
+  /** Visual features the vision model cited as evidence for its answer */
+  visual_evidence?: string[];
+  /** Other candidate monuments the model considered, with their own scores */
+  alternatives?: { name: string; confidence: number }[];
+  /** Why the model chose this confidence level */
+  confidence_reason?: string | null;
+  /** True when the answer was cross-checked against the verified monument database */
+  verified_data?: boolean;
+  /** Gemini model that produced the answer, when known */
+  model?: string | null;
   is_heritage_site?: boolean;
   isDemo: boolean;
-  matchMethod: 'visual' | 'location' | 'demo' | 'vision-ai';
+  matchMethod: 'visual' | 'location' | 'demo' | 'vision-ai' | 'vision+db' | 'unavailable';
   provider?: string;
 }
 

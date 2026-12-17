@@ -2,9 +2,10 @@
  * Heritage chatbot service.
  *
  * Priority chain:
- *   1. Google Gemini 1.5 Flash (recommended)
- *   2. OpenAI GPT-4o
- *   3. Curated knowledge-base fallback (no API key)
+ *   1. Google Gemini (vision-capable chat model)
+ *   2. Curated knowledge-base fallback (no API key)
+ *
+ * OpenAI support has been removed — Gemini is the only AI provider.
  */
 
 import { HERITAGE_DB, KNOWLEDGE_BASE } from '../data/heritageDb.js';
@@ -26,6 +27,12 @@ Guidelines:
 5. If asked about visiting: provide accurate information where available; note when details should be verified locally.
 6. Cite uncertainty rather than inventing answers.`;
 
+// ── Gemini configuration ──────────────────────────────────────────────────────
+const GEMINI_CHAT_MODELS = (process.env.GEMINI_MODEL
+  ? [process.env.GEMINI_MODEL]
+  : ['gemini-2.0-flash', 'gemini-1.5-flash']);
+const CHAT_TIMEOUT_MS = 30_000;
+
 // ── Gemini chatbot ────────────────────────────────────────────────────────────
 async function chatWithGemini({ question, siteId, language, conversationHistory }) {
   const site = HERITAGE_DB.find((s) => s.id === siteId);
@@ -45,25 +52,43 @@ async function chatWithGemini({ question, siteId, language, conversationHistory 
   // Add current question
   turns.push({ role: 'user', parts: [{ text: question }] });
 
-  const body = {
-    system_instruction: { parts: [{ text: SYSTEM_PROMPT + siteContext }] },
-    contents: turns,
-    generationConfig: { temperature: 0.4, maxOutputTokens: 800 },
-  };
+  const errors = [];
+  let text = null;
 
-  const res = await fetch(
-    `https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${process.env.GEMINI_API_KEY}`,
-    { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) }
-  );
+  for (const model of GEMINI_CHAT_MODELS) {
+    try {
+      const body = {
+        system_instruction: { parts: [{ text: SYSTEM_PROMPT + siteContext }] },
+        contents: turns,
+        generationConfig: { temperature: 0.4, maxOutputTokens: 800 },
+      };
 
-  if (!res.ok) {
-    const errText = await res.text();
-    throw new Error(`Gemini API error ${res.status}: ${errText}`);
+      const res = await fetch(
+        `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${process.env.GEMINI_API_KEY}`,
+        {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(body),
+          signal: AbortSignal.timeout(CHAT_TIMEOUT_MS),
+        }
+      );
+
+      if (!res.ok) {
+        const errText = await res.text();
+        throw new Error(`Gemini (${model}) API error ${res.status}: ${errText.slice(0, 300)}`);
+      }
+
+      const data = await res.json();
+      const candidate = data.candidates?.[0]?.content?.parts?.[0]?.text;
+      if (!candidate) throw new Error(`Gemini (${model}) returned an empty response`);
+      text = candidate;
+      break;
+    } catch (err) {
+      errors.push(err.message);
+    }
   }
 
-  const data = await res.json();
-  const text = data.candidates?.[0]?.content?.parts?.[0]?.text;
-  if (!text) throw new Error('Empty Gemini response');
+  if (!text) throw new Error(`All Gemini chat models failed: ${errors.join(' | ')}`);
 
   return {
     answer: text.trim(),
@@ -72,47 +97,6 @@ async function chatWithGemini({ question, siteId, language, conversationHistory 
     suggestions: getSuggestions(siteId, language),
     isDemo: false,
     provider: 'gemini',
-  };
-}
-
-// ── OpenAI chatbot ────────────────────────────────────────────────────────────
-async function chatWithOpenAI({ question, siteId, language, conversationHistory }) {
-  const site = HERITAGE_DB.find((s) => s.id === siteId);
-  const siteContext = site
-    ? `\n\nCurrent monument context: ${site.name} — ${site.location} (${site.period}).`
-    : '';
-
-  const messages = [
-    { role: 'system', content: SYSTEM_PROMPT + siteContext },
-    ...(conversationHistory || []).slice(-8).map((m) => ({
-      role: m.role === 'assistant' ? 'assistant' : 'user',
-      content: m.content,
-    })),
-    { role: 'user', content: question },
-  ];
-
-  const res = await fetch('https://api.openai.com/v1/chat/completions', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${process.env.OPENAI_API_KEY}` },
-    body: JSON.stringify({ model: 'gpt-4o', messages, max_tokens: 800, temperature: 0.4 }),
-  });
-
-  if (!res.ok) {
-    const errText = await res.text();
-    throw new Error(`OpenAI API error ${res.status}: ${errText}`);
-  }
-
-  const data = await res.json();
-  const text = data.choices?.[0]?.message?.content;
-  if (!text) throw new Error('Empty OpenAI response');
-
-  return {
-    answer: text.trim(),
-    confidence: 'high',
-    sources: ['OpenAI GPT-4o', 'Heritage knowledge base'],
-    suggestions: getSuggestions(siteId, language),
-    isDemo: false,
-    provider: 'openai',
   };
 }
 
@@ -189,18 +173,10 @@ export async function askGuide(req) {
     try {
       return await chatWithGemini(req);
     } catch (err) {
-      console.warn('[chatbot] Gemini failed, trying next:', err.message);
+      console.warn('[chatbot] Gemini failed, using knowledge-base fallback:', err.message);
     }
   }
 
-  if (process.env.OPENAI_API_KEY) {
-    try {
-      return await chatWithOpenAI(req);
-    } catch (err) {
-      console.warn('[chatbot] OpenAI failed, using knowledge-base:', err.message);
-    }
-  }
-
-  console.info('[chatbot] No AI key — using knowledge-base fallback');
+  console.info('[chatbot] No Gemini key — using knowledge-base fallback');
   return chatWithKnowledgeBase(req);
 }

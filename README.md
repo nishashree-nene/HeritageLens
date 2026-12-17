@@ -56,19 +56,20 @@ npm install
 copy .env.example .env
 ```
 
-Open `backend/.env` and add **at least one** AI key:
+Open `backend/.env` and add your **Gemini** key (the only AI provider):
 
 ```env
-# Option A — Google Gemini (free tier, recommended)
+# Google Gemini — free tier key
 # Get key: https://aistudio.google.com/app/apikey
 GEMINI_API_KEY=AIza...
 
-# Option B — OpenAI GPT-4o
-# Get key: https://platform.openai.com/api-keys
-OPENAI_API_KEY=sk-...
+# Optional: pin a model (defaults to gemini-2.0-flash → gemini-1.5-flash fallback)
+# GEMINI_MODEL=gemini-2.0-flash
 ```
 
-> **No key?** The app still works with a curated demo fallback — no API key needed to run locally.
+> **No key?** The chatbot still answers from the curated knowledge base, but
+> monument recognition returns an honest “unavailable” message instead of a
+> guessed result — no fake identification is ever shown.
 
 ---
 
@@ -194,8 +195,8 @@ HeritageLens/
 └── backend/
     ├── server.js                      ← Express entry point
     ├── services/
-    │   ├── recognition.js             ← Gemini / OpenAI / demo
-    │   └── chatbot.js                 ← Gemini / OpenAI / KB
+    │   ├── recognition.js             ← Gemini vision + DB verification
+    │   └── chatbot.js                 ← Gemini chat / knowledge base
     └── data/heritageDb.js             ← bilingual knowledge base
 ```
 
@@ -214,8 +215,8 @@ HeritageLens/
 | Variable | Default | Description |
 |---|---|---|
 | `PORT` | `3001` | Server port |
-| `GEMINI_API_KEY` | — | Google Gemini key (recommended) |
-| `OPENAI_API_KEY` | — | OpenAI key (fallback) |
+| `GEMINI_API_KEY` | — | Google Gemini key (vision + chat) |
+| `GEMINI_MODEL` | auto | Optional pinned model; otherwise `gemini-2.0-flash → gemini-1.5-flash` |
 | `FRONTEND_ORIGIN` | `http://localhost:5173` | CORS origin |
 
 ---
@@ -230,7 +231,7 @@ HeritageLens/
 | Routing | React Router v7 |
 | State | Zustand |
 | Backend | Node.js 18+, Express 4 |
-| AI | Google Gemini 1.5 Flash / OpenAI GPT-4o |
+| AI | Google Gemini vision (2.0 / 1.5 Flash) — single provider |
 | Maps | Leaflet + React-Leaflet |
 
 ---

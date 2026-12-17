@@ -1,15 +1,14 @@
-
 /**
  * HeritageLens — Scan Page
  *
  * Flow:
- * idle → camera/upload/demo
- * processing → recognition pipeline
- * result → monument details
- * error → error message and retry
+ * idle → camera/upload/reference scan
+ * processing → Gemini vision recognition pipeline
+ * result → monument details (verified or open-set)
+ * error → honest failure / uncertainty message
  */
 
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 
@@ -25,17 +24,19 @@ import {
   Cpu,
   Camera,
   Upload,
+  Eye,
 } from 'lucide-react';
 
 import { Button } from '../components/ui/Button';
 import { Badge } from '../components/ui/Badge';
-import MonumentCamera from '../components/heritage/MonumentCamera';
+import { CameraCapture } from '../components/heritage/CameraCapture';
 import { DEMO_SITES } from '../data/demo/heritage-sites';
 
 import {
   identifyHeritage,
-  recognizeFromDemoImage,
+  recognizeFromReferenceImage,
   PROCESSING_STAGES,
+  RecognitionUnavailableError,
 } from '../services/ai/heritageRecognition';
 
 import { useAppStore } from '../store/appStore';
@@ -51,6 +52,23 @@ export default function Scan() {
   const [stage, setStage] = useState(0);
   const [previewUrl, setPreviewUrl] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const previewUrlRef = useRef<string | null>(null);
+
+  const updatePreviewUrl = (nextUrl: string | null) => {
+    if (previewUrlRef.current?.startsWith('blob:')) {
+      URL.revokeObjectURL(previewUrlRef.current);
+    }
+    previewUrlRef.current = nextUrl;
+    setPreviewUrl(nextUrl);
+  };
+
+  useEffect(() => {
+    return () => {
+      if (previewUrlRef.current?.startsWith('blob:')) {
+        URL.revokeObjectURL(previewUrlRef.current);
+      }
+    };
+  }, []);
 
   // Run the heritage recognition pipeline.
   const runRecognition = async (imageData: File | Blob | string) => {
@@ -78,7 +96,8 @@ export default function Scan() {
         setPageState('result');
       } else if (response?.is_heritage_site === false) {
         setError(
-          'No heritage monument was detected. Try photographing a temple, fort, or historical structure.',
+          response.confidence_reason ||
+            'The image could not be identified with sufficient confidence. Try a clearer photo showing the monument\u2019s distinctive architecture.',
         );
         setPageState('error');
       } else {
@@ -91,15 +110,17 @@ export default function Scan() {
       console.error('Heritage recognition failed:', err);
 
       setError(
-        'The recognition service is unavailable. Check your backend connection and try again.',
+        err instanceof RecognitionUnavailableError
+          ? err.message
+          : 'The recognition service is unavailable. Check your backend connection and try again.',
       );
       setPageState('error');
     }
   };
 
-  // Handle a captured camera image.
-  const handleCapture = (image: File) => {
-    setPreviewUrl(URL.createObjectURL(image));
+  // Handle a captured camera or uploaded image from CameraCapture.
+  const handleCapture = (image: Blob) => {
+    updatePreviewUrl(URL.createObjectURL(image));
     void runRecognition(image);
   };
 
@@ -118,24 +139,25 @@ export default function Scan() {
       return;
     }
 
-    setPreviewUrl(URL.createObjectURL(file));
+    updatePreviewUrl(URL.createObjectURL(file));
     void runRecognition(file);
 
     // Allow the same image to be selected again.
     event.currentTarget.value = '';
   };
 
-  // Run a demo monument scan.
+  // Run a reference-image scan: the verified photograph is submitted to the
+  // same real Gemini pipeline — the result is whatever the model reports.
   const handleDemo = async (siteId: string) => {
     const site = DEMO_SITES.find((item) => item.id === siteId);
 
     if (!site) {
-      setError('The selected demo monument could not be found.');
+      setError('The selected reference monument could not be found.');
       setPageState('error');
       return;
     }
 
-    setPreviewUrl(site.featured_image);
+    updatePreviewUrl(site.featured_image);
     setPageState('processing');
     setStage(0);
     setResult(null);
@@ -153,32 +175,35 @@ export default function Scan() {
         });
       }
 
-      const response = await recognizeFromDemoImage(siteId);
+      const response = await recognizeFromReferenceImage(siteId);
 
-      if (response) {
+      if (response && response.is_heritage_site !== false) {
         setResult(response);
         setPageState('result');
       } else {
-        setError('No demo result was returned. Please try again.');
+        setError(
+          response?.confidence_reason ||
+            'Gemini could not confidently identify this reference image.',
+        );
         setPageState('error');
       }
     } catch (err) {
-      console.error('Demo recognition failed:', err);
+      console.error('Reference recognition failed:', err);
 
-      setError('Unable to load the demo result. Please try again.');
+      setError(
+        err instanceof RecognitionUnavailableError
+          ? err.message
+          : 'Unable to run the reference scan. Please try again.',
+      );
       setPageState('error');
     }
   };
 
   // Release preview URLs and reset the page.
   const reset = () => {
-    if (previewUrl?.startsWith('blob:')) {
-      URL.revokeObjectURL(previewUrl);
-    }
-
+    updatePreviewUrl(null);
     setPageState('idle');
     setResult(null);
-    setPreviewUrl(null);
     setError(null);
     setStage(0);
   };
@@ -230,12 +255,12 @@ export default function Scan() {
                   </h2>
 
                   <p className="text-stone-400 text-sm mt-1">
-                    Open your camera, point it at a monument, and capture
-                    an image.
+                    Point your camera at a monument to capture, retake, or
+                    upload a photo.
                   </p>
                 </div>
 
-                <MonumentCamera onCapture={handleCapture} />
+                <CameraCapture onCapture={handleCapture} />
               </div>
 
               {/* Upload */}
@@ -254,26 +279,25 @@ export default function Scan() {
                 </label>
               </div>
 
-              {/* Demo monuments */}
+              {/* Reference monuments */}
               <div className="heritage-card p-4">
                 <div className="flex items-center gap-2 mb-3">
-                  <Badge variant="gold">Demo Scan</Badge>
+                  <Badge variant="gold">Reference Scan</Badge>
 
                   <p className="text-stone-400 text-xs">
-                    Try the sample monuments.
+                    Send a verified photograph of one of our five monuments
+                    through the same Gemini pipeline.
                   </p>
                 </div>
 
                 <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
-                  {DEMO_SITES.filter(
-                    (site) => site.ar_available,
-                  ).map((site) => (
+                  {DEMO_SITES.map((site) => (
                     <button
                       key={site.id}
                       type="button"
                       onClick={() => void handleDemo(site.id)}
                       className="group relative rounded-xl overflow-hidden h-24 border border-stone-700 hover:border-yellow-500/50 transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-yellow-500"
-                      aria-label={`Demo scan ${site.name_en}`}
+                      aria-label={`Reference scan ${site.name_en}`}
                     >
                       <img
                         src={site.featured_image}
@@ -295,16 +319,21 @@ export default function Scan() {
                 </div>
               </div>
 
-              {/* Architecture information */}
+              {/* Pipeline information */}
               <div className="p-4 rounded-xl border border-stone-800 bg-stone-900/40">
                 <p className="text-stone-500 text-xs leading-relaxed">
                   <strong className="text-stone-400">
                     How it works:
                   </strong>{' '}
-                  Your image is passed to the heritage recognition service.
-                  The service identifies the monument and returns historical
-                  information. Live recognition requires a working backend
-                  and valid AI credentials.
+                  Your photograph is sent to the backend, where Google
+                  Gemini vision analyses visible architectural evidence and
+                  reports a calibrated confidence score. The answer is then
+                  cross-checked against HeritageLens&rsquo; verified monument
+                  database — matched monuments display database-verified
+                  history, and low-confidence images return an honest
+                  &ldquo;uncertain&rdquo; result instead of a guess. Live
+                  recognition requires the backend running with a valid
+                  GEMINI_API_KEY.
                 </p>
               </div>
             </motion.div>
@@ -336,7 +365,7 @@ export default function Scan() {
               )}
 
               <h2 className="text-stone-100 font-semibold text-lg mb-6">
-                Identifying Monument
+                Identifying Monument with Gemini Vision
               </h2>
 
               <div className="space-y-3 max-w-xs mx-auto text-left">
@@ -404,6 +433,13 @@ export default function Scan() {
                         ? '🏛️ Heritage Identified'
                         : '⚠️ Uncertain'}
                     </Badge>
+
+                    {result.verified_data && (
+                      <Badge variant="ar">
+                        <CheckCircle className="h-2.5 w-2.5" />
+                        Database verified
+                      </Badge>
+                    )}
 
                     {result.isDemo && (
                       <Badge variant="stone">Demo</Badge>
@@ -501,6 +537,66 @@ export default function Scan() {
                     </div>
                   )}
 
+                  {/* Visual evidence cited by the vision model */}
+                  {(result.visual_evidence?.length ?? 0) > 0 && (
+                    <div className="border-t border-stone-800 pt-3">
+                      <p className="text-stone-500 text-xs font-semibold uppercase tracking-wider mb-2">
+                        Visual Evidence Used
+                      </p>
+
+                      <ul className="space-y-1.5">
+                        {result.visual_evidence!.map((evidence, index) => (
+                          <li
+                            key={index}
+                            className="flex items-start gap-2 text-stone-300 text-sm"
+                          >
+                            <Eye className="h-3.5 w-3.5 text-yellow-500 flex-shrink-0 mt-0.5" />
+                            <span>{evidence}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
+
+                  {/* Confidence reasoning */}
+                  {result.confidence_reason && (
+                    <p className="text-stone-500 text-xs italic border-t border-stone-800 pt-3 leading-relaxed">
+                      Confidence basis: {result.confidence_reason}
+                    </p>
+                  )}
+
+                  {/* Alternative candidates the model considered */}
+                  {(result.alternatives?.length ?? 0) > 0 && (
+                    <div className="border-t border-stone-800 pt-3">
+                      <p className="text-stone-500 text-xs font-semibold uppercase tracking-wider mb-2">
+                        Other Candidates Considered
+                      </p>
+
+                      <div className="flex flex-wrap gap-2">
+                        {result.alternatives!.map((alt) => (
+                          <span
+                            key={alt.name}
+                            className="px-2.5 py-1 rounded-full text-xs bg-stone-800 border border-stone-700 text-stone-300"
+                          >
+                            {alt.name}
+                            <span className="text-stone-500 ml-1.5">
+                              {alt.confidence}%
+                            </span>
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+
+                  {/* Provider footer */}
+                  <p className="text-stone-600 text-[10px] border-t border-stone-800 pt-3">
+                    Identified by {result.provider === 'gemini' ? 'Google Gemini vision' : (result.provider ?? 'the recognition service')}
+                    {result.model ? ` · ${result.model}` : ''}
+                    {result.verified_data
+                      ? ' · cross-checked against the HeritageLens monument database'
+                      : ' · open-set identification (not in the verified database)'}
+                  </p>
+
                   {/* Navigation */}
                   <div className="flex gap-2 pt-1 flex-wrap">
                     {matchedSite ? (
@@ -585,7 +681,8 @@ export default function Scan() {
 
               <p className="text-stone-600 text-xs mb-6">
                 For best results, use good lighting and keep the monument
-                clearly visible in the image.
+                clearly visible. Live identification needs the backend
+                running with a valid GEMINI_API_KEY in backend/.env.
               </p>
 
               <div className="flex gap-3 justify-center flex-wrap">

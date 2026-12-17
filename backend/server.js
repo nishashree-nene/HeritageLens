@@ -41,11 +41,11 @@ app.get('/api/health', (_req, res) => {
   res.json({
     status: 'ok',
     timestamp: new Date().toISOString(),
-    aiProvider: process.env.GEMINI_API_KEY
-      ? 'gemini'
-      : process.env.OPENAI_API_KEY
-      ? 'openai'
-      : 'demo',
+    aiProvider: process.env.GEMINI_API_KEY ? 'gemini' : 'unconfigured',
+    recognitionReady: Boolean(process.env.GEMINI_API_KEY),
+    visionModels: process.env.GEMINI_API_KEY
+      ? (process.env.GEMINI_MODEL ? [process.env.GEMINI_MODEL] : ['gemini-2.0-flash', 'gemini-1.5-flash'])
+      : [],
   });
 });
 
@@ -98,7 +98,8 @@ app.use((err, _req, res, _next) => {
 });
 
 app.listen(PORT, () => {
+  const configured = Boolean(process.env.GEMINI_API_KEY);
   console.log(`\n🏛️  HeritageLens Backend running on http://localhost:${PORT}`);
-  console.log(`   AI provider: ${process.env.GEMINI_API_KEY ? 'Gemini' : process.env.OPENAI_API_KEY ? 'OpenAI' : 'Demo (no API key)'}`);
+  console.log(`   AI provider: ${configured ? 'Google Gemini (vision + chat)' : 'Not configured — knowledge-base fallback only'}`);
   console.log(`   Health:      http://localhost:${PORT}/api/health\n`);
 });

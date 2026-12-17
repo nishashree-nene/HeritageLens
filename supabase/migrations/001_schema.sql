@@ -177,7 +177,33 @@ CREATE TABLE contributions (
 CREATE OR REPLACE FUNCTION handle_new_user() RETURNS TRIGGER AS $$
 BEGIN
   INSERT INTO profiles (user_id, name, role, preferred_language)
-  VALUES (NEW.id, COALESCE(NEW.raw_user_meta_data->>'name', split_part(NEW.email,'@',1)), COALESCE(NEW.raw_user_meta_data->>'role','visitor'), 'en');
+  VALUES (NEW.id, COALESCE(NEW.raw_user_meta_data->>'name', split_part(NEW.email,'@',1)), CREATE OR REPLACE FUNCTION public.handle_new_user()
+RETURNS TRIGGER
+LANGUAGE plpgsql
+SECURITY DEFINER
+SET search_path = ''
+AS $$
+BEGIN
+  INSERT INTO public.profiles (
+    user_id,
+    name,
+    role,
+    preferred_language
+  )
+  VALUES (
+    NEW.id,
+    COALESCE(
+      NULLIF(NEW.raw_user_meta_data->>'name', ''),
+      NULLIF(split_part(COALESCE(NEW.email, ''), '@', 1), ''),
+      'Visitor'
+    ),
+    'visitor',
+    'en'
+  );
+
+  RETURN NEW;
+END;
+$$;, 'en');
   RETURN NEW;
 END;
 $$ LANGUAGE plpgsql SECURITY DEFINER;
